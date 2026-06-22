@@ -1,0 +1,20 @@
+application:
+  name: navidrome
+  pods:
+  - name: app
+    image: deluan/navidrome:latest
+    path: /
+    servicePorts:
+    - 4533
+    vars:
+      ND_SCANSCHEDULE: "1h"
+      ND_LOGLEVEL: "info"
+      ND_SESSIONTIMEOUT: "24h"
+      ND_BASEURL: "https://relaxed-weasel-navidrome.cloud.nexlayer.ai"
+    volumes:
+    - name: navidrome-data
+      mountPath: /data
+      size: 5Gi
+    - name: navidrome-music
+      mountPath: /music
+      size: 20Gi
